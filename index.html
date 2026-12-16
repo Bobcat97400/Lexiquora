@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Nunito:wght@500;600;700;800&family=Amiri:wght@400;700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
 <meta name="application-name" content="Lexiquora">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}
@@ -1200,6 +1201,46 @@ h1 .frt{font-size:.42em;opacity:.65}
 .rfr{margin:0 0 14px}
 .rfr .frt{font-size:15px;color:var(--muted)}
 h1 .frw .frt{font-size:15px;opacity:.75}
+/* ===== À la une : liste à droite de l'image sur ordinateur ===== */
+.newscols .col{min-width:0}
+:root.desk .newscols{align-items:start}
+:root.desk .newscols>.col:first-child{position:sticky;top:0}
+:root.desk .newscols .newsgrid{grid-template-columns:minmax(0,1fr)}
+.newscols .catmosaic{margin-top:12px}
+:root.desk .newscols .catmosaic{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cm{border:0;text-align:start;cursor:pointer;position:relative;overflow:hidden}
+.cm b{min-width:0;overflow-wrap:anywhere}
+/* ===== fond de lecture ===== */
+.papers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.paper{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px;border-radius:16px;background:var(--card);border:2px solid transparent;font-weight:800;font-size:13px;line-height:1.25;text-align:center}
+.paper[aria-pressed="true"]{border-color:var(--primary)}
+.pv{width:100%;height:38px;border-radius:10px;display:grid;place-items:center;font-family:var(--read);font-size:18px;font-weight:600;border:1px solid var(--line)}
+.pv-auto{background:var(--bg);color:var(--ink)}.pv-blanc{background:#fff;color:#1b2130}.pv-creme{background:#F7F0E1;color:#3a2e1f}.pv-gris{background:#E9ECF1;color:#1f2430}.pv-vert{background:#E6F2E8;color:#1d3326}.pv-nuit{background:#151922;color:#e8eaf0}
+:root[data-paper="blanc"] .rtext{--pbg:#fff;--ink:#1b2130;--muted:#5b6475;--soft:#eef2f7;--card:#f4f6fa;--mark:#fde68a}
+:root[data-paper="creme"] .rtext{--pbg:#F7F0E1;--ink:#3a2e1f;--muted:#7a6a52;--soft:#ece2cc;--card:#f1e7d2;--mark:#f3d48a}
+:root[data-paper="gris"] .rtext{--pbg:#E9ECF1;--ink:#1f2430;--muted:#59606e;--soft:#dde2ea;--card:#e1e5ec;--mark:#fde68a}
+:root[data-paper="vert"] .rtext{--pbg:#E6F2E8;--ink:#1d3326;--muted:#4f6a58;--soft:#d4e7d8;--card:#dcecdf;--mark:#f6e49a}
+:root[data-paper="nuit"] .rtext{--pbg:#151922;--ink:#e8eaf0;--muted:#a4abbb;--soft:#252b38;--card:#1e2330;--mark:#5b4a12}
+:root:not([data-paper="auto"]) .rtext{background:var(--pbg);color:var(--ink);border-radius:26px;padding:22px 22px 26px;margin-top:14px;box-shadow:0 18px 40px -28px rgba(0,0,0,.45)}
+:root:not([data-paper="auto"]) .rtext h1{color:var(--ink)}
+@media (max-width:600px){:root:not([data-paper="auto"]) .rtext{padding:18px 16px 22px;border-radius:22px}}
+/* ===== effet 3D léger ===== */
+.th,.cm,.lang{position:relative;overflow:hidden}
+.th::before,.nc::before,.cm::before,.lang::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .3s;
+ background:radial-gradient(circle at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.32),rgba(255,255,255,0) 55%);z-index:2}
+.tilting::before{opacity:1}
+.tilting{transition:transform .08s linear,box-shadow .2s!important;box-shadow:0 22px 40px -22px rgba(0,0,0,.45)!important;z-index:1}
+.th,.nc,.cm,.lang,.chrow{transition:transform .45s cubic-bezier(.2,.8,.3,1),box-shadow .3s}
+/* relief : tuiles d'icônes et rubriques bombées */
+.th .ico{box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -3px 0 rgba(0,0,0,.18),0 6px 14px -6px var(--sh,rgba(0,0,0,.35))}
+.th{box-shadow:0 1px 0 var(--line),0 10px 24px -20px rgba(0,0,0,.4)}
+.cm{box-shadow:inset 0 2px 0 rgba(255,255,255,.25),inset 0 -4px 0 rgba(0,0,0,.2),0 10px 20px -14px var(--c)}
+.nc .nch svg,.cm svg{filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+/* au toucher (téléphone) : la carte s'enfonce un peu, sans animation continue */
+@media (hover:none){
+ .th:active,.cm:active,.nc:active,.lang:active{transform:perspective(700px) rotateX(5deg) scale(.975);transition:transform .12s}
+}
+@media (prefers-reduced-motion:reduce){.tilting{transform:none!important}}
 </style>
 </head>
 <body>
@@ -1247,7 +1288,7 @@ h1 .frw .frt{font-size:15px;opacity:.75}
 
     <section class="view" data-view="news" hidden>
       <div class="top"><div><h1 data-i="news_t"></h1><div class="sub" data-i="news_s"></div></div><button class="langbtn" data-lang></button></div>
-      <div class="cols">
+      <div class="cols newscols">
         <div class="col">
           <div class="hero stk pic" style="align-items:stretch;gap:14px">
             <div class="htitle" id="newsHeroT">L’actu du jour</div>
@@ -1258,10 +1299,10 @@ h1 .frw .frt{font-size:15px;opacity:.75}
         <div class="col">
           <div class="chips" id="newsChips"></div>
           <small class="muted" id="newsDays"></small>
+          <div id="newsStatus"></div>
+          <div class="newsgrid" id="newsList"></div>
         </div>
       </div>
-      <div id="newsStatus"></div>
-      <div class="newsgrid" id="newsList"></div>
     </section>
 
     <section class="view" data-view="lib" hidden>
@@ -1347,7 +1388,7 @@ h1 .frw .frt{font-size:15px;opacity:.75}
               <button class="btn sm" id="admLoad" data-i="adm_load"></button>
               <div class="lgerr" id="admErr"></div><div id="admList" class="admlist"></div></div></details></div>
           <div class="set"><h3 data-i="s_theme"></h3><div class="seg" id="segTheme"></div></div>
-          <div class="set"><div class="ghead" style="margin:0"><h3 data-i="s_col"></h3><button id="colorReset" data-i="restore"></button></div><p data-i="s_colP"></p><div class="colors" id="colorBox"></div></div>
+          <div class="set"><h3 data-i="s_paper"></h3><p data-i="s_paperP"></p><div class="papers" id="paperBox"></div></div>
           <div class="set"><h3 data-i="s_save"></h3><div class="sync" id="syncState"><i></i><span></span></div><p id="syncHelp"></p></div>
           <details class="m"><summary data-i="how"></summary><ul><li data-i="how1"></li><li data-i="how2"></li><li data-i="how3"></li><li data-i="how4"></li></ul></details>
           <button class="reset" id="resetBtn" data-i="resetBtn"></button>
@@ -1476,7 +1517,7 @@ const T={
  news_t:["À la une","Headlines","الأخبار"],news_s:["L’actualité du jour, racontée par Lexiquora","Today’s news, told by Lexiquora","أخبار اليوم بقلم Lexiquora"],newsToday:["L’actu d’aujourd’hui","Today’s news","أخبار اليوم"],newsOf:["Actu du {d}","News from {d}","أخبار {d}"],newsDef:["L’actu du jour","The daily news","أخبار اليوم"],
  newsHelp:["Lexiquora cherche les derniers sujets sur le web, puis écrit chaque article avec ses propres mots, différemment dans chaque langue.","Lexiquora searches the web for the latest stories, then writes each article in its own words, told differently in each language.","يبحث Lexiquora في الشبكة عن آخر الأخبار، ثم يكتب كل مقال بأسلوبه، وبصياغة مختلفة في كل لغة."],
  load:["Charger l’actu du jour","Load today’s news","حمّل أخبار اليوم"],refresh:["Actualiser l’actu du jour","Refresh today’s news","حدّث أخبار اليوم"],searching:["Recherche en cours…","Searching…","جارٍ البحث…"],all:["Tout","All","الكل"],prevDays:["Jours précédents :","Previous days:","الأيام السابقة:"],
- newsEmpty:["Aucune actu chargée pour l’instant. Lexiquora a besoin d’une recherche web pour trouver les sujets du jour : touche le bouton ci-dessus.","No news loaded yet. Lexiquora needs a web search to find today’s stories: tap the button above.","لم تُحمَّل أي أخبار بعد. يحتاج Lexiquora إلى البحث في الشبكة ليجد مواضيع اليوم: اضغط الزر في الأعلى."],
+ newsEmpty:["Aucune actu chargée pour l’instant. Lexiquora a besoin d’une recherche web pour trouver les sujets du jour : touche le bouton « Charger l’actu du jour » ou une rubrique.","No news loaded yet. Lexiquora needs a web search to find today’s stories: tap “Load today’s news” or a section.","لم تُحمَّل أي أخبار بعد. يحتاج Lexiquora إلى البحث في الشبكة ليجد مواضيع اليوم: اضغط «حمّل أخبار اليوم» أو اختر قسمًا."],
  searchingSt:["Lexiquora cherche les sujets du jour sur le web…","Lexiquora is searching the web for today’s stories…","يبحث Lexiquora في الشبكة عن مواضيع اليوم…"],ready:["Prêt","Ready","جاهز"],artReady:["Article prêt","Article ready","المقال جاهز"],toWrite:["À rédiger","Not written yet","لم يُكتب بعد"],readOk:["Lu ✓","Read ✓","مقروء ✓"],
  lib_t:["Bibliothèque","Library","المكتبة"],lib_s:["Des documentaires écrits, chapitre par chapitre","Written documentaries, chapter by chapter","وثائقيات مكتوبة، فصلًا بعد فصل"],chRead:["{r}/{n} chapitres lus · {w} écrits","{r}/{n} chapters read · {w} written","قرأت {r} من {n} فصول · المكتوب {w}"],
  create:["Créer mon documentaire","Create my own documentary","أنشئ وثائقيًّا خاصًّا بي"],createHelp:["Donne un sujet : Lexiquora prépare un plan de 10 à 12 chapitres, puis écrit chaque chapitre quand tu l’ouvres.","Give a subject: Lexiquora drafts a plan of 10 to 12 chapters, then writes each chapter when you open it.","اكتب موضوعًا: يُعدّ Lexiquora خطة من عشرة فصول إلى اثني عشر، ثم يكتب كل فصل حين تفتحه."],
@@ -1556,6 +1597,10 @@ const T={
  e_offline:["Tu es hors ligne : cette fonction a besoin d’internet. Tes textes déjà écrits restent lisibles.","You’re offline: this feature needs the internet. Texts already written stay readable.","أنت غير متصل: تحتاج هذه الميزة إلى الإنترنت، وتبقى نصوصك المكتوبة قابلة للقراءة."],
  e_login:["Connecte-toi à ton compte Lexiquora pour utiliser cette fonction.","Sign in to your Lexiquora account to use this feature.","سجّل الدخول إلى حسابك في Lexiquora لاستخدام هذه الميزة."],
  e_noai:["Le serveur Lexiquora n’a pas encore sa clé d’écriture (voir les étapes d’installation).","The Lexiquora server doesn’t have its writing key yet (see the setup steps).","لم يُضبط مفتاح الكتابة في خادم Lexiquora بعد (راجع خطوات التثبيت)."],
+ s_paper:["Fond de lecture","Reading background","خلفية القراءة"],s_paperP:["Couleur du fond et du texte pendant que tu lis. Le reste du site garde ses couleurs.","Background and text colour while you read. The rest of the site keeps its colours.","لون الخلفية والنص أثناء القراءة، ويحتفظ باقي الموقع بألوانه."],
+ pp_auto:["Comme le site","Like the site","مثل الموقع"],pp_blanc:["Blanc","White","أبيض"],pp_creme:["Crème","Cream","كريمي"],pp_gris:["Gris doux","Soft grey","رمادي هادئ"],pp_vert:["Vert doux","Soft green","أخضر هادئ"],pp_nuit:["Nuit","Night","ليلي"],paperToast:["Fond de lecture : {p}","Reading background: {p}","خلفية القراءة: {p}"],
+ e_noserver:["Pour que Lexiquora écrive (actu, chapitres, fiches de mots), son serveur Cloudflare doit être installé et relié au site. En attendant, les chapitres déjà écrits, la lecture et le carnet fonctionnent.","For Lexiquora to write (news, chapters, word cards), its Cloudflare server must be installed and linked to the site. Until then, the chapters already written, reading and the notebook work.","لكي يكتب Lexiquora (الأخبار والفصول وبطاقات الكلمات) يجب تثبيت خادمه على Cloudflare وربطه بالموقع. وإلى ذلك الحين تعمل الفصول المكتوبة والقراءة والدفتر."],
+ loadCat:["Touche une rubrique ou le bouton pour charger l’actu du jour.","Tap a section or the button to load today’s news.","اضغط على قسم أو على الزر لتحميل أخبار اليوم."],
  cat_monde:["Monde","World","العالم"],cat_sciences:["Sciences","Science","العلوم"],cat_sante:["Santé","Health","الصحة"],cat_environnement:["Environnement","Environment","البيئة"],cat_tech:["Tech","Tech","التقنية"],cat_economie:["Économie","Economy","الاقتصاد"],cat_sport:["Sport","Sport","الرياضة"],cat_culture:["Culture","Culture","الثقافة"]
 };
 const LIX={fr:0,en:1,ar:2};
@@ -1752,7 +1797,7 @@ const chT=(th,i,l)=>{const c=th.ch[i];return Array.isArray(c)?c[LIX[l||S.lang]]|
 
 /* ================= CLAUDE (sample) ================= */
 const blob64=b=>new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(",")[1]);r.onerror=ko;r.readAsDataURL(b)});
-async function aiCloud(prompt,o){if(!Cloud.on())throw{code:CLOUD_URL&&!IN_CLAUDE?"login":"none"};if(!navigator.onLine)throw{code:"offline"};
+async function aiCloud(prompt,o){if(!Cloud.on())throw{code:IN_CLAUDE?"none":!CLOUD_URL?"noserver":"login"};if(!navigator.onLine)throw{code:"offline"};
  const body=Cloud.auth({prompt,web:!!o.web,tier:o.tier||"default"});
  if(o.images)body.images=await Promise.all(o.images.map(async b=>({type:b.type||"image/jpeg",data:await blob64(b)})));
  if(o.prog)o.prog("");
@@ -1771,7 +1816,7 @@ function pj(x){x=String(x||"").replace(/```(?:json)?/gi,"");const a=x.search(/[\
  let i=x.lastIndexOf("}"),n=0;while(i>0&&n++<400){for(const tail of ["]}","}]}","]","}"]){try{return JSON.parse(x.slice(0,i+1)+tail)}catch(e){}}i=x.lastIndexOf("}",i-1)}
  throw{code:"json"}}
 function errMsg(e){const c=e&&(e.code||e.name);
- if(c==="none")return t("e_none");if(c==="offline")return t("e_offline");if(c==="login")return t("e_login");if(c==="no_ai")return t("e_noai");if(c==="net")return t("lg_e_net");if(c==="bad_login")return t("lg_e_bad");if(c==="not_granted")return t("e_grant");if(c==="rate_limited")return t("e_rate");
+ if(c==="none")return t("e_none");if(c==="noserver")return t("e_noserver");if(c==="offline")return t("e_offline");if(c==="login")return t("e_login");if(c==="no_ai")return t("e_noai");if(c==="net")return t("lg_e_net");if(c==="bad_login")return t("lg_e_bad");if(c==="not_granted")return t("e_grant");if(c==="rate_limited")return t("e_rate");
  if(c==="AbortError"||c==="aborted")return t("e_abort");if(c==="json")return t("e_json");
  if(e&&e.msgKey)return t("impossible")+t(e.msgKey);
  return t("e_other")+(e&&e.message?" : "+e.message:".")}
@@ -1880,7 +1925,7 @@ function renderNews(){
  $("#newsChips").innerHTML=nw?[["all",t("all")]].concat(cats.map(c=>[c,t("cat_"+c)])).map(([v,l])=>`<button class="chip cc" data-c="${v}" aria-pressed="${newsCat===v}" style="--c:${CATCOL[v]||"var(--primary)"}">${v==="all"?"":catIco(v)}${esc(l)}</button>`).join(""):"";
  $("#newsDays").innerHTML=days.length>1?esc(t("prevDays"))+" "+days.slice(0,7).map(d=>`<button class="ptb" data-day="${d}" style="padding:0 6px">${d===newsDay?"<u>":""}${esc(dShort(d,{day:"numeric",month:"short"}))}${d===newsDay?"</u>":""}</button>`).join(""):"";
  const ar=S.lang==="ar";
- if(!nw){$("#newsList").innerHTML=newsBusy?skel():`<div class="empty">${esc(t("newsEmpty"))}</div><div class="catmosaic">${Object.keys(CATS).map((c,i)=>`<span class="cm" style="--c:${CATCOL[c]};--i:${i}">${catIco(c)}<b>${H("cat_"+c)}</b></span>`).join("")}</div>`;return}
+ if(!nw){$("#newsList").innerHTML=newsBusy?skel():`<div class="empty">${esc(t("newsEmpty"))}</div><div class="catmosaic">${Object.keys(CATS).map((c,i)=>`<button class="cm" data-cm="${c}" style="--c:${CATCOL[c]};--i:${i}">${catIco(c)}<b>${H("cat_"+c)}</b></button>`).join("")}</div><small class="muted" style="display:block;margin-top:10px">${H("loadCat")}</small>`;return}
  const vis=nw.items.map((x,i)=>({x,i})).filter(({x})=>newsCat==="all"||x.cat===newsCat);
  $("#newsList").innerHTML=(newsBusy?skel():"")+vis.map(({x,i},n)=>{const k="news/"+newsDay+"/"+i,has=!!getText(k),rd=isRead(k),big=n===0&&newsCat==="all";
   const st=rd?["rd",H("readOk")]:has?["ok",H("artReady")]:["todo",H("toWrite")];
@@ -1891,7 +1936,7 @@ const catIco=c=>`<svg class="i" viewBox="0 0 24 24"><path d="${CATICO[c]||CATICO
 const skel=()=>[0,1,2,3].map(i=>`<div class="nc skel" style="--i:${i}"><span class="sk w40"></span><span class="sk w90"></span><span class="sk w70"></span><span class="sk w50"></span></div>`).join("");
 $("#newsChips").onclick=e=>{const b=e.target.closest("[data-c]");if(b){newsCat=b.dataset.c;renderNews()}};
 $("#newsDays").onclick=e=>{const b=e.target.closest("[data-day]");if(b){newsDay=b.dataset.day;newsCat="all";renderNews()}};
-$("#newsList").onclick=e=>{const b=e.target.closest(".nc");if(b)openText(b.dataset.k)};
+$("#newsList").onclick=e=>{const m=e.target.closest("[data-cm]");if(m){newsCat=m.dataset.cm;$("#newsBtn").click();return}const b=e.target.closest(".nc");if(b&&b.dataset.k)openText(b.dataset.k)};
 $("#newsBtn").onclick=async()=>{if(newsBusy)return;newsBusy=true;renderNews();
  const st=$("#newsStatus");st.innerHTML=`<div class="ld"><i></i><span>${esc(t("searchingSt"))}</span></div>`;
  const date=today(),dfr=new Date().toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
@@ -1905,7 +1950,7 @@ Chaque langue est entièrement dans sa langue. "cat" vaut exactement l'un de : m
   items=items.filter(x=>x&&x.title).map(x=>({cat:CATS[x.cat]?x.cat:"monde",title:tri(x.title),sum:tri(x.sum),sources:(Array.isArray(x.sources)?x.sources:[]).filter(s=>s&&/^https:\/\//.test(s.url)).slice(0,4)}));
   if(!items.length)throw{code:"json"};
   if(r.sources&&r.sources.length)items.forEach(x=>{if(!x.sources.length)x.sources=r.sources.filter(s=>/^https:\/\//.test(s.url)).slice(0,3)});
-  NEWS[date]={date,items,d:Date.now()};Store.put("news",date,NEWS[date]);newsDay=date;newsCat="all";st.innerHTML="";
+  NEWS[date]={date,items,d:Date.now()};Store.put("news",date,NEWS[date]);newsDay=date;if(!items.some(x=>x.cat===newsCat))newsCat="all";st.innerHTML="";
  }catch(e){st.innerHTML=`<div class="empty">${esc(errMsg(e))}</div>`}
  newsBusy=false;render()};
 
@@ -2147,10 +2192,9 @@ function drawReview(){if(!RV)return;if(RV.i>=RV.list.length){$("#overlay").inner
   const g=e.target.closest("[data-g]");if(g){const ok=g.dataset.g==="1";v.box=ok?Math.min(GAPS.length-1,(v.box||0)+1):0;v.due=Date.now()+GAPS[ok?v.box:0];if(ok)RV.ok++;VOC[v.id]=v;Store.put("voc",v.id,v);RV.i++;RV.shown=false;drawReview()}}}
 
 /* ================= RÉGLAGES ================= */
-function swatches(key){const cur=Object.assign({},PAL_DEF,S.colors||{})[key];
- return Object.entries(PAL).map(([id,p])=>`<button class="sw" data-k="${key}" data-p="${id}" aria-pressed="${cur===id}" aria-label="${p.name}" title="${p.name}" style="--a:${p.L.hero1};--b:${p.L.hero2}"></button>`).join("")}
-function renderColors(){$("#colorBox").innerHTML=LORDER.map(l=>`<div class="colrow"><span class="colname">${H("lng_"+l)}</span><div class="swrow">${swatches(l)}</div></div>`).join("")}
-function renderSettings(){renderColors();
+const PAPERS=["auto","blanc","creme","gris","vert","nuit"];
+function renderPapers(){$("#paperBox").innerHTML=PAPERS.map(p=>`<button class="paper" data-p="${p}" aria-pressed="${(S.paper||"auto")===p}"><span class="pv pv-${p}">Aa</span>${H("pp_"+p)}</button>`).join("")}
+function renderSettings(){renderPapers();
  seg($("#segHelp"),LORDER.map(l=>[l,H("lng_"+l)]),S.help,v=>S.help=v);
  seg($("#segLevel"),["debut","inter","avance"].map(k=>[k,H("lv_"+k)]),S.level,v=>S.level=v);
  seg($("#segFs"),[16,19,22,26].map(k=>[String(k),H("fs"+k)]),S.fs,v=>S.fs=+v);
@@ -2169,9 +2213,7 @@ function renderSettings(){renderColors();
   $("#syncState span").innerHTML=navigator.onLine?(n?H("syncPend",{n}):H("syncCloud")):H("offlineNow");$("#syncHelp").innerHTML=H("syncCloudP");return}
  const on=Store.state==="on";$("#syncState").dataset.s=on?"on":"off";$("#syncState span").innerHTML=on?H("syncOn"):H("syncOff");
  $("#syncHelp").innerHTML=on?H("syncOnP"):(!IN_CLAUDE?H("acc_guestP"):H("syncOffP"))}
-$("#colorBox").onclick=e=>{const b=e.target.closest(".sw");if(!b)return;S.colors=Object.assign({},S.colors||{},{[b.dataset.k]:b.dataset.p});delete S.colors.bg;save();
- if(b.dataset.k!==S.lang)setLang(b.dataset.k);else render();toast(lname(b.dataset.k)+" · "+t("colToast",{p:PAL[b.dataset.p].name}))};
-$("#colorReset").onclick=()=>{S.colors={};save();render();toast(t("colReset"))};
+$("#paperBox").onclick=e=>{const b=e.target.closest(".paper");if(!b)return;S.paper=b.dataset.p;save();render();toast(t("paperToast",{p:t("pp_"+S.paper)}))};
 $("#resetBtn").onclick=()=>{$("#confirmBox").hidden=false};
 $("#cancelReset").onclick=()=>{$("#confirmBox").hidden=true};
 $("#doReset").onclick=()=>{S.read={};S.days={};save();$("#confirmBox").hidden=true;render();toast(t("resetDone"))};
@@ -2229,7 +2271,7 @@ $("#pwBtn").onclick=async()=>{const e=m=>{$("#pwErr").textContent=m},o=$("#pwOld
 /* ================= RENDU ================= */
 function renderBadges(){const d=dueList().length,nb=$("#navDue");nb.hidden=!d;nb.textContent=d>99?"99+":d}
 function render(){
- if(S.colors&&S.colors.bg)delete S.colors.bg;
+ S.colors={};document.documentElement.dataset.paper=S.paper||"auto";
  document.documentElement.setAttribute("data-ui",S.lang);applyColors();applyTheme();applyI18n();
  setTimeout(()=>{const m=document.querySelector('meta[name="theme-color"]');if(m){const full=document.documentElement.classList.contains("fb");const v=getComputedStyle(document.documentElement).getPropertyValue(full?"--app":"--bg1").trim();if(v)m.setAttribute("content",v)}},0);
  syncLangBtns();renderBadges();
@@ -2244,6 +2286,17 @@ document.addEventListener("keydown",e=>{
  if(view==="read"){if(e.key==="Escape"){$("#rBack").click();return}
   const ki=keyInfo(R.key),fw=S.lang==="ar"?"ArrowLeft":"ArrowRight",bw=S.lang==="ar"?"ArrowRight":"ArrowLeft";
   if(e.key===fw&&ki.next)openText(ki.next);if(e.key===bw&&ki.prev)openText(ki.prev)}});
+
+/* ================= EFFET 3D (souris seulement ; au toucher : simple enfoncement en CSS) ================= */
+if(!RMO()&&matchMedia("(hover:hover) and (pointer:fine)").matches){let cur=null,raf=0,ev=null;
+ const SEL=".th,.nc:not(.skel),.cm,.lang,.chrow";
+ const reset=el=>{el.classList.remove("tilting");el.style.transform=""};
+ document.addEventListener("pointermove",e=>{const el=e.target.closest&&e.target.closest(SEL);if(cur&&cur!==el)reset(cur);cur=el;if(!el)return;ev=e;
+  if(!raf)raf=requestAnimationFrame(()=>{raf=0;if(!cur)return;const r=cur.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width-.5,y=(ev.clientY-r.top)/r.height-.5,k=cur.classList.contains("chrow")?.35:1;
+   cur.classList.add("tilting");cur.style.transform=`perspective(800px) rotateX(${(-y*8*k).toFixed(2)}deg) rotateY(${(x*10*k).toFixed(2)}deg) translateZ(0) translateY(-3px)`;
+   cur.style.setProperty("--gx",((x+.5)*100).toFixed(1)+"%");cur.style.setProperty("--gy",((y+.5)*100).toFixed(1)+"%")})},{passive:true});
+ document.addEventListener("pointerout",e=>{if(cur&&!e.relatedTarget){reset(cur);cur=null}},{passive:true});
+ document.addEventListener("scroll",()=>{if(cur){reset(cur);cur=null}},{capture:true,passive:true})}
 
 /* ================= DÉMARRAGE ================= */
 function loadLocal(){TXT=Store.local("txt");VOC=Store.local("voc");NEWS=Store.local("news");DOCS=Store.local("docs")}

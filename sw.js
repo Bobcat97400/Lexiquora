@@ -1,10 +1,10 @@
 /* Lexiquora : mode hors ligne (mode avion).
    Garde le site, les textes de départ, les images et les polices sur l'appareil.
    Change VERSION à chaque mise à jour du site pour forcer le rafraîchissement. */
-const VERSION = "lexiquora-v1";
+const VERSION = "lexiquora-v3";
 const CORE = ["./", "index.html", "data.js", "manifest.webmanifest",
   "bg-fr.jpg", "bg-en.jpg", "bg-ar.jpg",
-  "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
+  "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png"];
 const SHARED = ["fonts.googleapis.com", "fonts.gstatic.com", "cdnjs.cloudflare.com"];
 
 self.addEventListener("install", e => {
