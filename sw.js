@@ -1,9 +1,9 @@
 /* Lexora : mode hors ligne (mode avion).
    Garde le site, les textes de départ, les images et les polices sur l'appareil.
    Change VERSION à chaque mise à jour du site pour forcer le rafraîchissement. */
-const VERSION = "lexora-v1";
+const VERSION = "lexora-v2";
 const CORE = ["./", "index.html", "data.js", "manifest.webmanifest",
-  "img/bg-fr.jpg", "img/bg-en.jpg", "img/bg-ar.jpg",
+  "bg-fr.jpg", "bg-en.jpg", "bg-ar.jpg",
   "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 const SHARED = ["fonts.googleapis.com", "fonts.gstatic.com", "cdnjs.cloudflare.com"];
 
